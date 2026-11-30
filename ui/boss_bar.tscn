@@ -26,8 +26,21 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
+[sub_resource type="StyleBoxFlat" id="StyleBox_fill_immune"]
+bg_color = Color(0.6, 0.6, 0.6, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.35, 0.35, 0.35, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [node name="BossBar" type="CanvasLayer"]
 script = ExtResource("1")
+immune_fill = SubResource("StyleBox_fill_immune")
 
 [node name="Top" type="MarginContainer" parent="."]
 anchors_preset = 10

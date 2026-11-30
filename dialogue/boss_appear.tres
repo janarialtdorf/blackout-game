@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="Dialogue" format=3 uid="uid://dd0358sstvecx"]
+
+[ext_resource type="Script" uid="uid://ckdjiainslvel" path="res://dialogue/dialogue.gd" id="1"]
+[ext_resource type="Script" uid="uid://72iwcomublys" path="res://dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://enemies/boss/boss_speaker.tres" id="boss"]
+[ext_resource type="Resource" path="res://heroes/fighter/fighter_speaker.tres" id="fighter"]
+[ext_resource type="Resource" path="res://heroes/seer/seer_speaker.tres" id="seer"]
+[ext_resource type="Resource" path="res://heroes/sniper/sniper_speaker.tres" id="sniper"]
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+speaker = ExtResource("boss")
+text = "You really thought you could walk into my facility in the dark and take the crown? Let's see how your little squad handles a system override."
+right = true
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("2")
+speaker = ExtResource("seer")
+text = "Heads up, something's pushing into our comms and HUD! We've got interference around the room, stay sharp!"
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("2")
+speaker = ExtResource("fighter")
+text = "Let 'em try! A jammed screen doesn't stop my shotgun or my fist. Point me at the target!"
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("2")
+speaker = ExtResource("sniper")
+text = "Keep your cool. If they mess with our sensors, we rely on spacing, sightlines and clean shots."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4")])

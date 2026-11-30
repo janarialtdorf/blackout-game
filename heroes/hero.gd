@@ -1,7 +1,8 @@
 class_name Hero
 extends CharacterBody2D
 ## One squad member. Controlled by the player, or (when not controlled) an AI teammate
-## that follows the leader and shoots the nearest enemy it has a clear line to.
+## that follows the leader and shoots the nearest enemy it has a clear line to. While safe zones
+## are shown (the boss's shockwave), it runs to the nearest one instead of following.
 
 ## A dash() reached its distance or was blocked.
 signal dash_finished
@@ -110,8 +111,10 @@ func _player_control() -> void:
 
 
 func _ai_control() -> void:
-	var spot := leader.global_position + follow_offset.rotated(leader.global_rotation)
-	if global_position.distance_to(spot) > FOLLOW_SLACK:
+	var zone := _nearest_safe_zone()
+	var spot := zone.global_position if zone else leader.global_position + follow_offset.rotated(leader.global_rotation)
+	var slack := zone.radius / 2.0 if zone else FOLLOW_SLACK # well inside, not on the edge
+	if global_position.distance_to(spot) > slack:
 		nav.target_position = spot
 		velocity = global_position.direction_to(nav.get_next_path_position()) * stats.move_speed
 	else:
@@ -122,6 +125,14 @@ func _ai_control() -> void:
 		_fire()
 	elif velocity != Vector2.ZERO:
 		rotation = velocity.angle()
+
+
+func _nearest_safe_zone() -> SafeZone:
+	var nearest: SafeZone = null
+	for zone: SafeZone in get_tree().get_nodes_in_group(&"safe_zones"):
+		if zone.visible and (nearest == null or global_position.distance_to(zone.global_position) < global_position.distance_to(nearest.global_position)):
+			nearest = zone
+	return nearest
 
 
 func _fire() -> void:

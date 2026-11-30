@@ -56,6 +56,15 @@ func _run() -> void:
 	check(bar != null and bar.get_node("%Name").text == boss.stats.display_name, "the boss bar appears with the boss's name")
 	boss.health.take_damage(500)
 	check(bar.get_node("%Bar").value == boss.health.current, "the boss bar follows the boss's HP")
+	var red_fill: StyleBox = bar.get_node("%Bar").get_theme_stylebox(&"fill")
+	boss.health.invulnerable = true
+	var hp := boss.health.current
+	boss.get_node("Hurtbox").take_hit(100) # a bullet
+	boss.health.take_damage(100) # an ultimate hits the HealthComponent directly
+	check(boss.health.current == hp, "an invulnerable boss takes no damage from bullets or ultimates")
+	check(bar.get_node("%Bar").get_theme_stylebox(&"fill") == bar.immune_fill, "the boss bar greys out while it is invulnerable")
+	boss.health.invulnerable = false
+	check(bar.get_node("%Bar").get_theme_stylebox(&"fill") == red_fill, "the boss bar turns red again after")
 	for enemy: Enemy in get_nodes_in_group(&"enemies"):
 		if enemy != boss:
 			enemy.health.take_damage(enemy.health.max_health)
