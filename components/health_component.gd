@@ -4,6 +4,7 @@ extends Node
 
 signal health_changed(current: int, maximum: int)
 signal died
+signal invulnerable_changed(invulnerable: bool)
 
 ## Setting this (e.g. from a stats file) also refills current health.
 @export var max_health: int = 100:
@@ -11,11 +12,19 @@ signal died
 		max_health = value
 		current = value
 
+## While on, every hit (bullets and ultimates alike) does 0 damage.
+var invulnerable := false:
+	set(value):
+		if value != invulnerable:
+			invulnerable = value
+			invulnerable_changed.emit(value)
 var current: int = max_health
 
 
 ## Returns the damage actually dealt (never more than the health that was left).
 func take_damage(amount: int) -> int:
+	if invulnerable:
+		return 0
 	var dealt := mini(amount, current)
 	if dealt <= 0:
 		return 0

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="Dialogue" format=3 uid="uid://cy7uggh7fash8"]
+
+[ext_resource type="Script" uid="uid://ckdjiainslvel" path="res://dialogue/dialogue.gd" id="1"]
+[ext_resource type="Script" uid="uid://72iwcomublys" path="res://dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://heroes/fighter/fighter_speaker.tres" id="fighter"]
+[ext_resource type="Resource" path="res://dialogue/hq_speaker.tres" id="hq"]
+[ext_resource type="Resource" path="res://heroes/seer/seer_speaker.tres" id="seer"]
+[ext_resource type="Resource" path="res://heroes/sniper/sniper_speaker.tres" id="sniper"]
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+speaker = ExtResource("hq")
+text = "New objective: breach and hack the servers inside this facility, then head to the southeast exit. Expect heavier resistance and way more shooters than before."
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("2")
+speaker = ExtResource("fighter")
+text = "This maze is a headache. Keep an eye out for any spots where they could ambush. Stay tight as a squad and rotate when our meters are hot."
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("2")
+speaker = ExtResource("sniper")
+text = "Longer lanes here, but corners are everywhere. Give me space to line up shots and we'll cut down their ranged pressure fast."
+right = true
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("2")
+speaker = ExtResource("seer")
+text = "Lots of walls and blind rooms, but no need to worry. I can spot targets through cover before we walk into a crossfire."
+right = true
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4")])

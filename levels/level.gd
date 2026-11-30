@@ -10,19 +10,30 @@ const BOSS_BAR := preload("res://ui/boss_bar.tscn")
 const OBJECTIVE_PANEL := preload("res://ui/objective_panel.tscn")
 const GAME_OVER_SOUND := preload("res://assets/audio/game_over.wav")
 const DIALOGUE_BOX := preload("res://dialogue/dialogue_box.tscn")
+const COUNTDOWN := preload("res://ui/countdown.tscn")
 
-## Tests turn this off, so loading a level doesn't stop on its intro.
+## Emitted when a dialogue ends, so the next one can wait for it.
+signal dialogue_finished
+
+## Tests turn this off, so the game never stops on a dialogue (intro or boss).
 static var intros_enabled := true
 
 ## The level to load when the exit is reached. Empty = this is the last level.
 @export_file("*.tscn") var next_level: String
 ## Conversation played over the paused level as soon as it loads. Empty = none.
 @export var intro: Dialogue
+## Played when a Boss is first seen. Empty = none.
+@export var boss_appear: Dialogue
+## Played the first time a Boss drops to half HP or less (not when that hit kills it). Empty = none.
+@export var boss_half_health: Dialogue
 
 var _exits: Array[LevelExit] = []
 var _bosses_alive := 0
 var _collectibles: Array[Collectible] = []
 var _objective: ObjectivePanel
+var _countdown: CanvasLayer
+var _talking := false
+var _boss_half_played := false
 
 
 func _ready() -> void:
@@ -35,34 +46,63 @@ func _ready() -> void:
 		_bosses_alive += 1
 		boss.health.died.connect(_on_boss_died)
 		boss.appeared.connect(_show_boss_bar.bind(boss))
+		boss.appeared.connect(_play_dialogue.bind(boss_appear))
+		boss.health.health_changed.connect(_on_boss_health_changed)
+		boss.shockwave_countdown.connect(_on_shockwave_countdown)
 	_collectibles.assign(find_children("*", "Collectible"))
 	for item in _collectibles:
 		item.collected.connect(_update_objective)
 	_objective = OBJECTIVE_PANEL.instantiate()
 	add_child(_objective)
 	_update_objective()
-	if intro and intros_enabled:
-		_play_intro()
+	_play_dialogue(intro)
 
 
 # The level stays visible behind the dialogue; the HUD and objective come back when it ends.
-func _play_intro() -> void:
+# A dialogue that starts while another is playing waits for it.
+func _play_dialogue(dialogue: Dialogue) -> void:
+	if not dialogue or not intros_enabled:
+		return
+	while _talking:
+		await dialogue_finished
+	_talking = true
 	$Squad.set_hud_visible(false)
 	_objective.hide()
 	get_tree().paused = true
 	var box: DialogueBox = DIALOGUE_BOX.instantiate()
 	add_child(box)
-	box.play(intro)
+	box.play(dialogue)
 	await box.finished
 	get_tree().paused = false
 	$Squad.set_hud_visible(true)
 	_objective.show()
+	_talking = false
+	dialogue_finished.emit()
 
 
 func _show_boss_bar(boss: Boss) -> void:
 	var bar: BossBar = BOSS_BAR.instantiate()
 	add_child(bar)
 	bar.show_boss(boss)
+
+
+func _on_boss_health_changed(current: int, maximum: int) -> void:
+	if not _boss_half_played and current > 0 and current * 2 <= maximum:
+		_boss_half_played = true
+		_play_dialogue(boss_half_health)
+
+
+func _on_shockwave_countdown(seconds_left: int) -> void:
+	if seconds_left > 0:
+		if not _countdown:
+			_countdown = COUNTDOWN.instantiate()
+			add_child(_countdown)
+		_countdown.get_node(^"%Number").show_number(seconds_left)
+		_objective.show_objective("Get to a safe zone!")
+	else:
+		_countdown.queue_free()
+		_countdown = null
+		_update_objective()
 
 
 func _on_boss_died() -> void:

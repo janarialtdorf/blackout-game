@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="Dialogue" format=3 uid="uid://dw03hun848mm3"]
+
+[ext_resource type="Script" uid="uid://ckdjiainslvel" path="res://dialogue/dialogue.gd" id="1"]
+[ext_resource type="Script" uid="uid://72iwcomublys" path="res://dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://heroes/fighter/fighter_speaker.tres" id="fighter"]
+[ext_resource type="Resource" path="res://dialogue/hq_speaker.tres" id="hq"]
+[ext_resource type="Resource" path="res://heroes/seer/seer_speaker.tres" id="seer"]
+[ext_resource type="Resource" path="res://heroes/sniper/sniper_speaker.tres" id="sniper"]
+
+[sub_resource type="Resource" id="l1"]
+script = ExtResource("2")
+speaker = ExtResource("hq")
+text = "Final push. Track down the syndicate leadership in the east arena and neutralize the boss. The exit stays locked until the target is down."
+
+[sub_resource type="Resource" id="l2"]
+script = ExtResource("2")
+speaker = ExtResource("fighter")
+text = "Heavy armor, heavy firepower, got it. I'll use the pillars for cover and hit hard when the opening's right."
+
+[sub_resource type="Resource" id="l3"]
+script = ExtResource("2")
+speaker = ExtResource("sniper")
+text = "Keep your distance when the boss opens up with bursts and rings. I'll punish from range whenever I have a clean angle."
+right = true
+
+[sub_resource type="Resource" id="l4"]
+script = ExtResource("2")
+speaker = ExtResource("seer")
+text = "I'll keep tabs on angles and clear sightlines for the team. Rotate smart, watch your health, and let's finish this."
+right = true
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4")])
