@@ -1,10 +1,10 @@
 extends GameTest
-## Level 3's boss dialogues: one when the boss appears, one the first time it drops to half HP.
+## Level 7's boss dialogues: one when the boss appears, one the first time it drops to half HP.
 ## A dialogue that starts while another is open waits for it.
 
 
 func _run() -> void:
-	await load_scene("res://levels/level_3.tscn")
+	await load_scene("res://levels/level_7.tscn")
 	Level.intros_enabled = true # loaded without the intro; the boss dialogues should still play
 	var boss: Boss = current_scene.find_children("*", "Boss")[0]
 	boss.target = squad().active

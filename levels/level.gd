@@ -1,8 +1,9 @@
 class_name Level
 extends Node2D
 ## Root of every level. Runs the mission: a wiped squad fails it; reaching a LevelExit goes
-## to next_level, or wins the game if there is none. While any Boss in the level is alive or
-## any required Collectible is left, the exits stay locked.
+## to next_level, or wins the game if there is none. While any Boss in the level is alive,
+## any required objective (a Collectible, or an ExplosiveBarrel with a label: nodes in group
+## "objectives") is left, or (with clear_all_enemies) any enemy lives, the exits stay locked.
 ## Expects a child named "Squad".
 
 const RESULT_SCREEN := preload("res://ui/result_screen.tscn")
@@ -26,10 +27,14 @@ static var intros_enabled := true
 @export var boss_appear: Dialogue
 ## Played the first time a Boss drops to half HP or less (not when that hit kills it). Empty = none.
 @export var boss_half_health: Dialogue
+## Mission "Eliminate all hostiles": the exits stay locked until every enemy is dead.
+@export var clear_all_enemies := false
 
 var _exits: Array[LevelExit] = []
 var _bosses_alive := 0
-var _collectibles: Array[Collectible] = []
+var _enemies_alive := 0
+## Collectibles and objective barrels: each has label, required, is_collected and `collected`.
+var _objectives: Array[Node] = []
 var _objective: ObjectivePanel
 var _countdown: CanvasLayer
 var _talking := false
@@ -49,8 +54,12 @@ func _ready() -> void:
 		boss.appeared.connect(_play_dialogue.bind(boss_appear))
 		boss.health.health_changed.connect(_on_boss_health_changed)
 		boss.shockwave_countdown.connect(_on_shockwave_countdown)
-	_collectibles.assign(find_children("*", "Collectible"))
-	for item in _collectibles:
+	if clear_all_enemies:
+		for enemy: Enemy in find_children("*", "Enemy"):
+			_enemies_alive += 1
+			enemy.health.died.connect(_on_enemy_died)
+	_objectives.assign(get_tree().get_nodes_in_group(&"objectives").filter(is_ancestor_of))
+	for item in _objectives:
 		item.collected.connect(_update_objective)
 	_objective = OBJECTIVE_PANEL.instantiate()
 	add_child(_objective)
@@ -110,11 +119,18 @@ func _on_boss_died() -> void:
 	_update_objective()
 
 
+func _on_enemy_died() -> void:
+	_enemies_alive -= 1
+	_update_objective()
+
+
 # Lists what is left to do, one line each, and locks the exits until only the exit is left.
 func _update_objective() -> void:
 	var goals: Array[String] = []
 	if _bosses_alive > 0:
 		goals.append("Defeat the boss")
+	if _enemies_alive > 0:
+		goals.append("Eliminate all hostiles (%d left)" % _enemies_alive)
 	goals.append_array(_collectible_goals(true))
 	var locked := not goals.is_empty()
 	if not locked:
@@ -128,7 +144,7 @@ func _update_objective() -> void:
 # "<label> (found/total)" per label. Finished required labels are left out; bonus ones stay.
 func _collectible_goals(required: bool) -> Array[String]:
 	var counts := {} # label -> Vector2i(found, total)
-	for item in _collectibles:
+	for item in _objectives:
 		if item.required == required:
 			counts[item.label] = counts.get(item.label, Vector2i.ZERO) + Vector2i(int(item.is_collected), 1)
 	var goals: Array[String] = []

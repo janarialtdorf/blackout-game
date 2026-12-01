@@ -12,6 +12,8 @@ signal collected
 @export var hold_time := 0.0
 ## A bonus objective: shown in the panel, but the exit does not wait for it.
 @export var required := true
+## Given to the living squad when collected (a side-mission reward). Empty = none.
+@export var reward: PowerUpEffect
 ## Colour of the hold-progress ring.
 @export var color := Color(1.0, 0.8, 0.1)
 ## Half the sprite size: the hold ring is drawn just outside it.
@@ -45,6 +47,8 @@ func _collect() -> void:
 		# Out of the group, or the VisionComponent would show it again when seen.
 		remove_from_group(&"hidden_in_dark")
 		hide()
+	if reward:
+		reward.apply(get_tree().get_nodes_in_group(&"heroes"))
 	collected.emit()
 
 

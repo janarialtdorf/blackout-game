@@ -4,13 +4,13 @@ extends GameTest
 
 
 func _run() -> void:
-	await load_scene("res://levels/level_3.tscn")
+	await load_scene("res://levels/level_7.tscn")
 	var boss: Boss = current_scene.find_children("*", "Boss")[0]
 	for enemy: Enemy in get_nodes_in_group(&"enemies"):
 		if enemy != boss:
 			enemy.free()
 	var zones := get_nodes_in_group(&"safe_zones")
-	check(zones.size() == 3 and zones.all(func(zone: Node2D) -> bool: return not zone.visible), "level 3 has 3 hidden safe zones")
+	check(zones.size() == 3 and zones.all(func(zone: Node2D) -> bool: return not zone.visible), "level 7 has 3 hidden safe zones")
 	var team := squad()
 	var sheltered: Hero = team.heroes[0]
 	var exposed: Hero = team.heroes[1]

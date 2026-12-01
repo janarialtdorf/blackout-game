@@ -30,6 +30,8 @@ var _dash_velocity := Vector2.ZERO
 var _dash_time_left := 0.0
 var _zoom_override := 0.0
 var _zoom_override_left := 0.0
+var _speed_scale := 1.0
+var _boost_left := 0.0
 
 @onready var weapon: WeaponComponent = $WeaponComponent
 @onready var health: HealthComponent = $HealthComponent
@@ -45,7 +47,7 @@ func _ready() -> void:
 	weapon.stats = stats.weapon
 	health.max_health = stats.max_health
 	vision.configure(stats.vision_range, stats.vision_angle, stats.sees_through_walls)
-	health.health_changed.connect(func(_current: int, _maximum: int) -> void: visual.play(&"hurt"))
+	health.damaged.connect(visual.play.bind(&"hurt"))
 	health.died.connect(_on_died)
 	weapon.damage_dealt.connect(ultimate.add_damage)
 
@@ -70,6 +72,17 @@ func camera_zoom() -> float:
 	return _zoom_override if _zoom_override_left > 0.0 else stats.camera_zoom
 
 
+## Faster movement and fire rate for `seconds` (adrenaline). A new boost replaces the old one.
+func boost(speed_scale: float, fire_rate_scale: float, seconds: float) -> void:
+	_speed_scale = speed_scale
+	weapon.fire_rate_scale = fire_rate_scale
+	_boost_left = seconds
+
+
+func is_boosted() -> bool:
+	return _boost_left > 0.0
+
+
 ## Moves the hero by `offset` over `duration` seconds, ignoring input. Ends early at a wall or
 ## body in the way. Use with `await`.
 func dash(offset: Vector2, duration: float) -> void:
@@ -80,6 +93,10 @@ func dash(offset: Vector2, duration: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	_zoom_override_left -= delta
+	if _boost_left > 0.0:
+		_boost_left -= delta
+		if _boost_left <= 0.0:
+			boost(1.0, 1.0, 0.0)
 	if _dash_time_left > 0.0:
 		_dash_step(delta)
 		return
@@ -104,7 +121,7 @@ func _dash_step(delta: float) -> void:
 
 
 func _player_control() -> void:
-	velocity = Input.get_vector("move_left", "move_right", "move_up", "move_down") * stats.move_speed
+	velocity = Input.get_vector("move_left", "move_right", "move_up", "move_down") * stats.move_speed * _speed_scale
 	look_at(get_global_mouse_position())
 	if Input.is_action_pressed("shoot"):
 		_fire()
@@ -116,7 +133,7 @@ func _ai_control() -> void:
 	var slack := zone.radius / 2.0 if zone else FOLLOW_SLACK # well inside, not on the edge
 	if global_position.distance_to(spot) > slack:
 		nav.target_position = spot
-		velocity = global_position.direction_to(nav.get_next_path_position()) * stats.move_speed
+		velocity = global_position.direction_to(nav.get_next_path_position()) * stats.move_speed * _speed_scale
 	else:
 		velocity = Vector2.ZERO
 	var enemy := _nearest_shootable_enemy()

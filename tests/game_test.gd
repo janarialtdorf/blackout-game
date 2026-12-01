@@ -141,11 +141,13 @@ func press_result_button() -> void:
 	await wait_for_fade()
 
 
-## Collects every objective in the current level, as if the hero had picked them all up.
+## Completes every objective in the current level: collects the items, blows up the caches.
 func complete_objectives() -> void:
-	for item: Collectible in current_scene.find_children("*", "Collectible"):
-		if not item.is_collected:
+	for item in get_nodes_in_group(&"objectives"):
+		if item is Collectible and not item.is_collected:
 			item._collect()
+		elif item is ExplosiveBarrel and not item.is_collected:
+			item.health.take_damage(item.health.current)
 
 
 ## Every real level, in play order, following next_level from the first level.
