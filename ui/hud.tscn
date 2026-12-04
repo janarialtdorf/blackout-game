@@ -1,37 +1,6 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://ui/hud.gd" id="1"]
-[ext_resource type="Script" path="res://ui/number_image.gd" id="2"]
-[ext_resource type="Shader" path="res://ui/ink_tint.gdshader" id="3"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_white_ink"]
-shader = ExtResource("3")
-shader_parameter/tint = Color(1, 1, 1, 1)
-shader_parameter/outline_width = 14.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBox_cooldown_box"]
-bg_color = Color(0.3, 0.3, 0.3, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBox_cooldown_fill"]
-bg_color = Color(0.78, 0.78, 0.78, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
 
 [node name="HUD" type="CanvasLayer"]
 script = ExtResource("1")
@@ -40,41 +9,6 @@ script = ExtResource("1")
 theme_override_constants/margin_left = 12
 theme_override_constants/margin_top = 12
 
-[node name="Panel" type="VBoxContainer" parent="Margin"]
-theme_override_constants/separation = 6
-
-[node name="Cards" type="VBoxContainer" parent="Margin/Panel"]
+[node name="Cards" type="VBoxContainer" parent="Margin"]
 unique_name_in_owner = true
 theme_override_constants/separation = 6
-
-[node name="SwitchCooldownBar" type="ProgressBar" parent="Margin/Panel"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(110, 80)
-size_flags_horizontal = 0
-theme_override_styles/background = SubResource("StyleBox_cooldown_box")
-theme_override_styles/fill = SubResource("StyleBox_cooldown_fill")
-fill_mode = 3
-show_percentage = false
-
-[node name="Seconds" type="TextureRect" parent="Margin/Panel/SwitchCooldownBar"]
-unique_name_in_owner = true
-visible = false
-material = SubResource("ShaderMaterial_white_ink")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = 5.0
-offset_bottom = -5.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-script = ExtResource("2")
-
-[node name="SwitchLabel" type="Label" parent="Margin/Panel"]
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 14
-text = "switch cooldown"

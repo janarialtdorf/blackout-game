@@ -2,6 +2,21 @@
 
 [ext_resource type="Script" path="res://ui/hero_card.gd" id="1"]
 [ext_resource type="StyleBox" path="res://ui/white_panel.tres" id="2"]
+[ext_resource type="Script" path="res://ui/number_image.gd" id="3"]
+[ext_resource type="Shader" path="res://ui/ink_tint.gdshader" id="4"]
+[ext_resource type="Texture2D" path="res://assets/ui/ability/frame0000.png" id="ready0"]
+[ext_resource type="Texture2D" path="res://assets/ui/ability/frame0001.png" id="ready1"]
+[ext_resource type="Texture2D" path="res://assets/ui/ability/frame0002.png" id="ready2"]
+[ext_resource type="Texture2D" path="res://assets/ui/ability/frame0003.png" id="ready3"]
+[ext_resource type="Texture2D" path="res://assets/ui/ability/frame0004.png" id="ready4"]
+[ext_resource type="Texture2D" path="res://assets/ui/ability/frame0005.png" id="ready5"]
+[ext_resource type="Texture2D" path="res://assets/ui/ability/frame0006.png" id="ready6"]
+[ext_resource type="Texture2D" path="res://assets/ui/ability/frame0007.png" id="ready7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_white_ink"]
+shader = ExtResource("4")
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/outline_width = 14.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_active"]
 content_margin_left = 10.0
@@ -47,6 +62,38 @@ corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_ready"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("ready0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("ready1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("ready2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("ready3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("ready4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("ready5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("ready6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("ready7")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
 [node name="HeroCard" type="PanelContainer"]
 custom_minimum_size = Vector2(190, 0)
 theme_override_styles/panel = ExtResource("2")
@@ -61,7 +108,7 @@ theme_override_constants/separation = 8
 [node name="Portrait" type="TextureRect" parent="Row"]
 unique_name_in_owner = true
 visible = false
-custom_minimum_size = Vector2(40, 40)
+custom_minimum_size = Vector2(48, 48)
 expand_mode = 1
 stretch_mode = 5
 
@@ -88,3 +135,21 @@ custom_minimum_size = Vector2(0, 8)
 theme_override_styles/background = SubResource("StyleBox_bar_background")
 theme_override_styles/fill = SubResource("StyleBox_ultimate_fill")
 show_percentage = false
+
+[node name="CooldownDigit" type="TextureRect" parent="."]
+unique_name_in_owner = true
+visible = false
+material = SubResource("ShaderMaterial_white_ink")
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("3")
+
+[node name="ReadyFrame" type="AnimatedSprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+show_behind_parent = true
+scale = Vector2(0.8, 0.8)
+offset = Vector2(-12, -2)
+sprite_frames = SubResource("SpriteFrames_ready")
+autoplay = "default"

@@ -5,6 +5,8 @@
 [ext_resource type="Resource" uid="uid://8r4qemqfv3rd" path="res://weapons/shotgun.tres" id="3"]
 [ext_resource type="Script" uid="uid://csgnw8bcvh2mx" path="res://abilities/blast_ability.gd" id="4"]
 [ext_resource type="PackedScene" uid="uid://d4hl144iv4ls7" path="res://abilities/ultimate_ring_effect.tscn" id="6"]
+[ext_resource type="Texture2D" uid="uid://dk07yn6isr6i2" path="res://assets/ui/portraits/fighter_alive.png" id="portrait_alive"]
+[ext_resource type="Texture2D" uid="uid://cw4a41wljlmsr" path="res://assets/ui/portraits/fighter_dead.png" id="portrait_dead"]
 
 [sub_resource type="Resource" id="Resource_ultimate"]
 script = ExtResource("4")
@@ -18,6 +20,8 @@ effect_scene = ExtResource("6")
 [resource]
 script = ExtResource("1")
 display_name = "Fighter"
+portrait = ExtResource("portrait_alive")
+dead_portrait = ExtResource("portrait_dead")
 max_health = 300
 move_speed = 150.0
 weapon = ExtResource("3")

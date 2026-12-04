@@ -43,6 +43,8 @@ func fire_projectile(angle: float, damage: int) -> void:
 	projectile.damage = roundi(damage * damage_scale)
 	projectile.hit_mask = hit_mask
 	projectile.pierces = stats.pierces
+	projectile.burn_damage = stats.burn_damage
+	projectile.burn_time = stats.burn_time
 	projectile.weapon = self
 	projectile.position = global_position
 	projectile.rotation = angle

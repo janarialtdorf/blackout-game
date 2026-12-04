@@ -143,15 +143,9 @@ position = Vector2(1392, 304)
 
 [node name="SafeZoneWest" parent="." unique_id=860395367 instance=ExtResource("safe_zone")]
 position = Vector2(1552, 464)
-color = Color(1, 1, 1, 1)
-flash_rate = null
 
 [node name="SafeZoneNorthEast" parent="." unique_id=1819346844 instance=ExtResource("safe_zone")]
 position = Vector2(2064, 176)
-color = Color(1, 1, 1, 1)
-flash_rate = null
 
 [node name="SafeZoneSouthEast" parent="." unique_id=686941827 instance=ExtResource("safe_zone")]
 position = Vector2(2064, 784)
-color = Color(1, 1, 1, 1)
-flash_rate = null

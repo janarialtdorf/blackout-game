@@ -25,7 +25,4 @@ stats = ExtResource("5")
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0
 
-[node name="SwitchCooldown" type="Timer" parent="."]
-one_shot = true
-
 [node name="HUD" parent="." instance=ExtResource("6")]

@@ -1,5 +1,5 @@
 extends GameTest
-## The Juggernaut: its front shield blocks normal bullets, not piercing ones or hits from behind; it turns slowly.
+## The Juggernaut: its front shield blocks every bullet (piercing too), not hits from behind or ultimates; it turns slowly.
 
 const JUGGERNAUT := preload("res://enemies/juggernaut/juggernaut.tscn")
 
@@ -18,15 +18,15 @@ func _run() -> void:
 	await wait(20)
 	check(damage_taken(target) == 0 and not is_instance_valid(bullet), "the shield stops a normal bullet from the front")
 
-	spawn_bullet(Vector2(176, 280), 0.0, 10, 400.0, true)
+	bullet = spawn_bullet(Vector2(176, 280), 0.0, 10, 400.0, true)
 	await wait(20)
-	check(damage_taken(target) == 10, "a piercing bullet goes through the shield")
+	check(damage_taken(target) == 0 and not is_instance_valid(bullet), "the shield stops a piercing bullet too")
 
 	target.rotation = 0.0 # back to the shooter
 	await physics_frame
 	spawn_bullet(Vector2(176, 280), 0.0, 10, 400.0)
 	await wait(20)
-	check(damage_taken(target) == 20, "a normal bullet from behind hits")
+	check(damage_taken(target) == 10, "a normal bullet from behind hits")
 
 	target.health.take_damage(target.health.current)
 	await wait(2)

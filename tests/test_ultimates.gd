@@ -125,7 +125,6 @@ func _run() -> void:
 	await wait(2)
 	check(not hidden.visible, "an enemy behind a wall starts hidden")
 	seer.ultimate.charge = 100.0
-	team.get_node("SwitchCooldown").stop()
 	check(team.try_switch(2), "switch to the Seer")
 	await wait(2)
 	check(hidden.visible, "Seer's ultimate reveals hidden enemies")

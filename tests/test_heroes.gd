@@ -13,7 +13,7 @@ func _run() -> void:
 
 	check(fighter.health.max_health > seer.health.max_health and seer.health.max_health > sniper.health.max_health, "HP: Fighter high, Sniper low")
 	check(fighter.weapon.stats.pellet_count > 1, "Fighter shoots a shotgun spread")
-	check(sniper.weapon.stats.pierces, "Sniper's shot pierces")
+	check(not sniper.weapon.stats.pierces, "Sniper's shot stops at the first enemy (only its ultimate pierces)")
 	check(sniper.weapon.stats.projectile_speed > fighter.weapon.stats.projectile_speed, "Sniper's shot is the fastest bullet")
 	check(seer.weapon.stats.fire_rate > fighter.weapon.stats.fire_rate and seer.weapon.stats.damage < fighter.weapon.stats.damage, "Seer's gun is fast and weak")
 
