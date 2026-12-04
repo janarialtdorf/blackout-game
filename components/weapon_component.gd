@@ -12,6 +12,8 @@ const PROJECTILE_SCENE := preload("res://weapons/projectile.tscn")
 @export_flags_2d_physics var hit_mask: int = 1
 ## Multiplies the damage of every projectile fired (rounded), e.g. 0.5 = half damage.
 var damage_scale := 1.0
+## Multiplies the fire rate, e.g. 1.5 = shots come 1.5× as often (adrenaline).
+var fire_rate_scale := 1.0
 
 @onready var _cooldown: Timer = $Cooldown
 @onready var _sound: AudioStreamPlayer2D = $Sound
@@ -31,7 +33,7 @@ func try_fire() -> bool:
 func use_cooldown() -> bool:
 	if not _cooldown.is_stopped():
 		return false
-	_cooldown.start(1.0 / stats.fire_rate)
+	_cooldown.start(1.0 / (stats.fire_rate * fire_rate_scale))
 	return true
 
 

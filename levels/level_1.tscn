@@ -1,19 +1,25 @@
-[gd_scene format=4 uid="uid://bg8m3b2yqhlfh"]
+[gd_scene format=4]
 
-[ext_resource type="Script" uid="uid://dlaqletukfc8u" path="res://levels/level.gd" id="1_3sk1a"]
-[ext_resource type="TileSet" uid="uid://cg38w0x1tlsnv" path="res://levels/tiles/tile_set.tres" id="2_08mmt"]
-[ext_resource type="Script" uid="uid://b7not1q2toooy" path="res://levels/level_drawing.gd" id="3_5ot28"]
-[ext_resource type="Script" uid="uid://2ihq44qxg1ij" path="res://levels/level_navigation.gd" id="4_aerfg"]
-[ext_resource type="Script" uid="uid://b4sqengt4sjdm" path="res://levels/darkness.gd" id="5_nmsli"]
+[ext_resource type="Script" path="res://levels/level.gd" id="1_3sk1a"]
+[ext_resource type="TileSet" path="res://levels/tiles/tile_set.tres" id="2_08mmt"]
+[ext_resource type="Script" path="res://levels/level_drawing.gd" id="3_5ot28"]
+[ext_resource type="Script" path="res://levels/level_navigation.gd" id="4_aerfg"]
+[ext_resource type="Script" path="res://levels/darkness.gd" id="5_nmsli"]
 [ext_resource type="PackedScene" path="res://enemies/chaser/chaser.tscn" id="6_betor"]
-[ext_resource type="PackedScene" uid="uid://bxs6krlw7tiwh" path="res://enemies/shooter/shooter.tscn" id="7_vjtdm"]
+[ext_resource type="PackedScene" path="res://enemies/shooter/shooter.tscn" id="7_vjtdm"]
 [ext_resource type="PackedScene" path="res://levels/level_exit.tscn" id="8_bgw3c"]
 [ext_resource type="PackedScene" path="res://heroes/squad.tscn" id="9_lrvbd"]
 [ext_resource type="PackedScene" path="res://levels/collectible.tscn" id="10_08mmt"]
-[ext_resource type="Resource" uid="uid://c5q3t2gbyu4au" path="res://dialogue/level_1_intro.tres" id="11_intro"]
+[ext_resource type="Resource" path="res://dialogue/level_1_intro.tres" id="11_intro"]
 [ext_resource type="PackedScene" path="res://levels/charge_pickup_fighter.tscn" id="12_betor"]
 [ext_resource type="PackedScene" path="res://levels/charge_pickup_sniper.tscn" id="13_vjtdm"]
 [ext_resource type="PackedScene" path="res://levels/charge_pickup_seer.tscn" id="14_bgw3c"]
+[ext_resource type="Script" path="res://resources/charge_effect.gd" id="15_lrvbd"]
+[ext_resource type="PackedScene" path="res://levels/medkit.tscn" id="16_oqlok"]
+[ext_resource type="PackedScene" path="res://levels/explosive_barrel.tscn" id="17_7nvrk"]
+
+[sub_resource type="Resource" id="Resource_jkxa6"]
+script = ExtResource("15_lrvbd")
 
 [node name="Level1" type="Node2D" unique_id=1983206250]
 script = ExtResource("1_3sk1a")
@@ -131,3 +137,15 @@ patrol = false
 position = Vector2(1616, 624)
 rotation = 1.5707964
 patrol = false
+
+[node name="BonusIntel" parent="." unique_id=269600227 instance=ExtResource("10_08mmt")]
+position = Vector2(848, 432)
+label = "Bonus intel"
+required = false
+reward = SubResource("Resource_jkxa6")
+
+[node name="Medkit" parent="." unique_id=858051651 instance=ExtResource("16_oqlok")]
+position = Vector2(1584, 784)
+
+[node name="Barrel" parent="." unique_id=167955297 instance=ExtResource("17_7nvrk")]
+position = Vector2(1488, 432)

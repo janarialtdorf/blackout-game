@@ -3,6 +3,8 @@ extends Node
 ## Tracks hit points. Owners listen to the signals to react (flash, die, update HUD).
 
 signal health_changed(current: int, maximum: int)
+## Health went down (health_changed also fires on heals).
+signal damaged
 signal died
 signal invulnerable_changed(invulnerable: bool)
 
@@ -30,6 +32,15 @@ func take_damage(amount: int) -> int:
 		return 0
 	current -= dealt
 	health_changed.emit(current, max_health)
+	damaged.emit()
 	if current == 0:
 		died.emit()
 	return dealt
+
+
+## Adds HP up to max_health (e.g. a medkit). Does nothing once dead.
+func heal(amount: int) -> void:
+	if current == 0 or current == max_health:
+		return
+	current = mini(current + amount, max_health)
+	health_changed.emit(current, max_health)
