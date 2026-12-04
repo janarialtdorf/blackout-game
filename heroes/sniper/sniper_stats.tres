@@ -5,6 +5,8 @@
 [ext_resource type="Resource" uid="uid://bek7m8ecfi3dq" path="res://weapons/sniper_rifle.tres" id="3"]
 [ext_resource type="Script" uid="uid://cbt7ujgc6ns5d" path="res://abilities/beam_ability.gd" id="4"]
 [ext_resource type="PackedScene" uid="uid://ba6g5efmxop50" path="res://abilities/ultimate_beam_effect.tscn" id="5"]
+[ext_resource type="Texture2D" uid="uid://btgjropp5u5y5" path="res://assets/ui/portraits/sniper_alive.png" id="portrait_alive"]
+[ext_resource type="Texture2D" uid="uid://cml1dgeb6xtoj" path="res://assets/ui/portraits/sniper_dead.png" id="portrait_dead"]
 
 [sub_resource type="Resource" id="Resource_ultimate"]
 script = ExtResource("4")
@@ -16,6 +18,8 @@ beam_effect = ExtResource("5")
 [resource]
 script = ExtResource("1")
 display_name = "Sniper"
+portrait = ExtResource("portrait_alive")
+dead_portrait = ExtResource("portrait_dead")
 max_health = 80
 weapon = ExtResource("3")
 ultimate = SubResource("Resource_ultimate")

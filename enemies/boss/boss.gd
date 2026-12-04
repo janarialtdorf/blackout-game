@@ -2,13 +2,16 @@ class_name Boss
 extends Enemy
 ## An Enemy with a different attack: alternates an aimed burst with a ring of bullets.
 ## The first time it drops to half HP it turns invulnerable, stands still and charges a
-## shockwave that kills every hero not standing in a SafeZone (group "safe_zones"), walls or not.
+## shockwave that kills every hero that isn't the occupant of a SafeZone (group "safe_zones"; one hero each), walls or not.
 ## A level keeps its exit locked while any Boss in it is alive (see level.gd).
 
 const SCREEN_FLASH := preload("res://abilities/screen_flash.tscn")
 const SCREEN_SHAKE := preload("res://abilities/screen_shake.tscn")
 const PULSE_COLOR := Color(1, 0.1, 0.1, 0.25)
 const BLAST_COLOR := Color(1, 0.1, 0.1, 0.7)
+## The shockwave shakes much harder and longer than an ultimate (4 px, 0.25 s).
+const BLAST_SHAKE_STRENGTH := 12.0
+const BLAST_SHAKE_TIME := 0.8
 
 ## Emitted once: the first time a hero sees the boss, or the boss notices a hero.
 signal appeared
@@ -79,10 +82,13 @@ func _shockwave() -> void:
 			_add_for(_flash(PULSE_COLOR, 0.4), 0.4)
 			await get_tree().create_timer(0.5, false).timeout
 	for hero: Hero in get_tree().get_nodes_in_group(&"heroes"):
-		if not zones.any(func(zone: SafeZone) -> bool: return zone.covers(hero)):
+		if not zones.any(func(zone: SafeZone) -> bool: return zone.occupant == hero):
 			hero.health.take_damage(hero.health.current)
 	_add_for(_flash(BLAST_COLOR, 0.8), 0.8)
-	_add_for(SCREEN_SHAKE.instantiate(), 0.25)
+	var shake := SCREEN_SHAKE.instantiate()
+	shake.strength = BLAST_SHAKE_STRENGTH
+	shake.duration = BLAST_SHAKE_TIME
+	_add_for(shake, BLAST_SHAKE_TIME)
 	for zone: Node2D in zones:
 		zone.hide()
 	_charging = false

@@ -26,17 +26,18 @@ func _run() -> void:
 	check(team.active == sniper and sniper.controlled and not fighter.controlled, "key 2 switches control to hero 2")
 	check(sniper.vision.active and not fighter.vision.active, "vision moves with control")
 	check(team.camera.zoom == Vector2.ONE, "the camera zooms out to the Sniper's zoom after a switch")
+	check(not team.try_switch(1), "switching to the active hero does nothing")
+	check(not fighter.switch_cooldown.is_stopped() and is_equal_approx(fighter.switch_cooldown.wait_time, 3.0), "the hero you switch off gets a 3 s cooldown")
+	check(sniper.switch_cooldown.is_stopped() and seer.switch_cooldown.is_stopped(), "the other heroes have no cooldown")
 	_press("switch_3")
 	await physics_frame
-	check(team.active == sniper, "switching again right away is blocked by the shared cooldown")
-	check(not team.try_switch(1), "switching to the active hero does nothing")
-	check(is_equal_approx(team.get_node("SwitchCooldown").wait_time, 3.0), "the switch cooldown is 3 s")
-	team.get_node("SwitchCooldown").stop()
-	check(team.try_switch(2) and team.active == seer, "after the cooldown, switching works again")
+	check(team.active == seer, "switching to a hero that isn't on cooldown works right away")
+	check(not team.try_switch(0) and team.active == seer, "the hero you just left can't be picked during its cooldown")
 
 	# Teleport the leader across the room; the AI teammates walk after it.
 	seer.set_physics_process(false)
 	seer.global_position = Vector2(464, 272)
+	seer.global_rotation = 0.0 # it turned toward the mouse while controlled; keep the spot behind it inside the room
 	var spot := seer.global_position + fighter.follow_offset.rotated(seer.global_rotation)
 	check(fighter.global_position.distance_to(spot) > Hero.FOLLOW_SLACK, "the teleport puts the teammate outside its free area")
 	await wait(180)
@@ -53,13 +54,20 @@ func _run() -> void:
 	await wait(60)
 	check(damage_taken(target) > 0, "AI teammates shoot enemies they have a clear line to")
 
-	# Teammates take and deal 75 % damage; the controlled hero full.
-	check(fighter.get_node("Hurtbox").take_hit(20) == 15, "a teammate takes 75 % damage from a hit")
+	# Teammates take no damage from hits and deal 90 %; the controlled hero takes and deals full.
+	check(fighter.get_node("Hurtbox").take_hit(20) == 0, "a teammate takes no damage from a hit")
 	check(seer.get_node("Hurtbox").take_hit(20) == 20, "the controlled hero takes full damage")
-	check(_fired_damage(fighter, 15) == 11 and _fired_damage(seer, 15) == 15, "a teammate's bullets do 75 % damage (rounded)")
-	team.get_node("SwitchCooldown").stop()
-	team.try_switch(0)
-	check(_fired_damage(fighter, 15) == 15 and _fired_damage(seer, 15) == 11, "switching gives the new active hero full damage")
+	check(_fired_damage(fighter, 15) == 14 and _fired_damage(seer, 15) == 15, "a teammate's bullets do 90 % damage (rounded)")
+	var health_before := fighter.health.current
+	var bullet_start := fighter.global_position + Vector2(-30, 0)
+	check(LineOfSight.is_clear(fighter, bullet_start, fighter.global_position), "no wall between the test bullet and the teammate")
+	var enemy_bullet := spawn_bullet(bullet_start, 0.0, 20, 200.0, true)
+	enemy_bullet.hit_mask = 1 | 8 # walls + hero_hurtbox
+	await wait(5)
+	check(not is_instance_valid(enemy_bullet) and fighter.health.current == health_before, "an enemy bullet (even piercing) vanishes on a teammate for 0 damage")
+	fighter.switch_cooldown.stop()
+	check(team.try_switch(0), "after its cooldown the hero can be picked again")
+	check(_fired_damage(fighter, 15) == 15 and _fired_damage(seer, 15) == 14, "switching gives the new active hero full damage")
 
 
 func _fired_damage(hero: Hero, damage: int) -> int:

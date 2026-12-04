@@ -15,6 +15,9 @@ extends Resource
 @export var spread_degrees: float = 0.0
 ## Bullets pass through enemies (hitting each once) and only stop at walls.
 @export var pierces: bool = false
+## Sets a hit target on fire: this much damage per second (0 = no burning), for burn_time seconds.
+@export var burn_damage: int = 0
+@export var burn_time: float = 5.0
 ## A scene whose root uses visual.gd. Point this at your art scene to reskin the bullet.
 @export var projectile_visual: PackedScene
 ## Played on every shot (a shotgun blast or boss ring plays it once). Empty = silent.

@@ -1,15 +1,15 @@
 [gd_scene format=4]
 
-[ext_resource type="Script" path="res://levels/level.gd" id="1_at1ld"]
-[ext_resource type="TileSet" path="res://levels/tiles/tile_set.tres" id="2_sd18g"]
-[ext_resource type="Script" path="res://levels/level_drawing.gd" id="3_vm7no"]
-[ext_resource type="Script" path="res://levels/level_navigation.gd" id="4_hbb88"]
-[ext_resource type="Script" path="res://levels/darkness.gd" id="5_wcjpl"]
-[ext_resource type="PackedScene" path="res://enemies/shooter/shooter.tscn" id="6_5orea"]
+[ext_resource type="Script" uid="uid://dlaqletukfc8u" path="res://levels/level.gd" id="1_at1ld"]
+[ext_resource type="TileSet" uid="uid://cg38w0x1tlsnv" path="res://levels/tiles/tile_set.tres" id="2_sd18g"]
+[ext_resource type="Script" uid="uid://b7not1q2toooy" path="res://levels/level_drawing.gd" id="3_vm7no"]
+[ext_resource type="Script" uid="uid://2ihq44qxg1ij" path="res://levels/level_navigation.gd" id="4_hbb88"]
+[ext_resource type="Script" uid="uid://b4sqengt4sjdm" path="res://levels/darkness.gd" id="5_wcjpl"]
+[ext_resource type="PackedScene" uid="uid://bxs6krlw7tiwh" path="res://enemies/shooter/shooter.tscn" id="6_5orea"]
 [ext_resource type="PackedScene" path="res://enemies/chaser/chaser.tscn" id="7_0ourt"]
 [ext_resource type="PackedScene" path="res://heroes/squad.tscn" id="8_w200a"]
 [ext_resource type="PackedScene" path="res://levels/level_exit.tscn" id="9_uo0vl"]
-[ext_resource type="PackedScene" path="res://levels/server.tscn" id="10_sd18g"]
+[ext_resource type="PackedScene" uid="uid://dj2k7t31qrdnx" path="res://levels/server.tscn" id="10_sd18g"]
 [ext_resource type="PackedScene" path="res://levels/charge_pickup_fighter.tscn" id="12_5orea"]
 [ext_resource type="PackedScene" path="res://levels/charge_pickup_seer.tscn" id="13_0ourt"]
 [ext_resource type="PackedScene" path="res://levels/charge_pickup_sniper.tscn" id="14_w200a"]
@@ -43,147 +43,147 @@ color = Color(0.5, 0.5, 0.5, 1)
 script = ExtResource("5_wcjpl")
 
 [node name="Shooter" parent="." unique_id=1974613914 instance=ExtResource("6_5orea")]
-position = Vector2(1616, 144)
+position = Vector2(3472, 144)
 
 [node name="Shooter2" parent="." unique_id=465254952 instance=ExtResource("6_5orea")]
-position = Vector2(2032, 176)
+position = Vector2(3888, 176)
 
 [node name="Chaser" parent="." unique_id=892506934 instance=ExtResource("7_0ourt")]
-position = Vector2(2128, 176)
+position = Vector2(3984, 176)
 
 [node name="Chaser2" parent="." unique_id=183744622 instance=ExtResource("7_0ourt")]
-position = Vector2(2320, 272)
+position = Vector2(4176, 272)
 
 [node name="Chaser3" parent="." unique_id=2034034017 instance=ExtResource("7_0ourt")]
-position = Vector2(112, 304)
+position = Vector2(1968, 304)
 
 [node name="Shooter3" parent="." unique_id=1453648662 instance=ExtResource("6_5orea")]
-position = Vector2(432, 336)
+position = Vector2(2288, 336)
 
 [node name="Chaser4" parent="." unique_id=2000184596 instance=ExtResource("7_0ourt")]
-position = Vector2(1488, 336)
+position = Vector2(3344, 336)
 
 [node name="Shooter4" parent="." unique_id=113643994 instance=ExtResource("6_5orea")]
-position = Vector2(2224, 464)
+position = Vector2(4080, 464)
 
 [node name="Chaser5" parent="." unique_id=2081106462 instance=ExtResource("7_0ourt")]
-position = Vector2(112, 496)
+position = Vector2(1968, 496)
 
 [node name="Chaser6" parent="." unique_id=1552378252 instance=ExtResource("7_0ourt")]
-position = Vector2(944, 560)
+position = Vector2(2800, 560)
 
 [node name="Chaser7" parent="." unique_id=317515338 instance=ExtResource("7_0ourt")]
-position = Vector2(2032, 560)
+position = Vector2(3888, 560)
 
 [node name="Chaser8" parent="." unique_id=1209899142 instance=ExtResource("7_0ourt")]
-position = Vector2(2224, 560)
+position = Vector2(4080, 560)
 
 [node name="Chaser9" parent="." unique_id=1224704328 instance=ExtResource("7_0ourt")]
-position = Vector2(1104, 656)
+position = Vector2(2960, 656)
 
 [node name="Chaser10" parent="." unique_id=15238903 instance=ExtResource("7_0ourt")]
-position = Vector2(112, 720)
+position = Vector2(1968, 720)
 
 [node name="Chaser11" parent="." unique_id=519003401 instance=ExtResource("7_0ourt")]
-position = Vector2(656, 880)
+position = Vector2(2512, 880)
 
 [node name="Shooter5" parent="." unique_id=493397346 instance=ExtResource("6_5orea")]
-position = Vector2(1584, 880)
+position = Vector2(3440, 880)
 
 [node name="Shooter6" parent="." unique_id=860452263 instance=ExtResource("6_5orea")]
-position = Vector2(1776, 1040)
+position = Vector2(3632, 1040)
 
 [node name="Squad" parent="." unique_id=1364107907 instance=ExtResource("8_w200a")]
-position = Vector2(144, 1072)
+position = Vector2(80, 992)
 
 [node name="Shooter7" parent="." unique_id=574665161 instance=ExtResource("6_5orea")]
-position = Vector2(1584, 1072)
+position = Vector2(3440, 1072)
 
 [node name="Shooter8" parent="." unique_id=886647022 instance=ExtResource("6_5orea")]
-position = Vector2(2000, 1136)
+position = Vector2(3856, 1136)
 
 [node name="Shooter9" parent="." unique_id=2051020826 instance=ExtResource("6_5orea")]
-position = Vector2(1776, 1168)
+position = Vector2(3632, 1168)
 
 [node name="LevelExit" parent="." unique_id=969897079 instance=ExtResource("9_uo0vl")]
-position = Vector2(4272, 1200)
+position = Vector2(4272, 1168)
 
 [node name="Server" parent="." unique_id=945122326 instance=ExtResource("10_sd18g")]
-position = Vector2(1950, 196)
+position = Vector2(3806, 196)
 
 [node name="Server2" parent="." unique_id=320702550 instance=ExtResource("10_sd18g")]
-position = Vector2(770, 590)
+position = Vector2(2626, 590)
 
 [node name="Juggernaut" parent="." unique_id=552164409 instance=ExtResource("juggernaut")]
-position = Vector2(944, 400)
+position = Vector2(2800, 400)
 
 [node name="Juggernaut2" parent="." unique_id=1215351537 instance=ExtResource("juggernaut")]
-position = Vector2(1264, 592)
+position = Vector2(3120, 592)
 
 [node name="HallJuggernaut" parent="." unique_id=202662411 instance=ExtResource("juggernaut")]
-position = Vector2(2896, 976)
+position = Vector2(400, 976)
 rotation = 3.1415927
 
 [node name="HallJuggernaut2" parent="." unique_id=1936163245 instance=ExtResource("juggernaut")]
-position = Vector2(2960, 1008)
+position = Vector2(464, 1008)
 rotation = 3.1415927
 
 [node name="FighterCharge" parent="." unique_id=1966342430 instance=ExtResource("12_5orea")]
-position = Vector2(3232, 992)
+position = Vector2(736, 992)
 
 [node name="SwarmChaser" parent="." unique_id=947857348 instance=ExtResource("7_0ourt")]
-position = Vector2(3472, 912)
+position = Vector2(976, 912)
 rotation = 3.1415927
 patrol = false
 
 [node name="SwarmChaser2" parent="." unique_id=411038947 instance=ExtResource("7_0ourt")]
-position = Vector2(3472, 1072)
+position = Vector2(976, 1072)
 rotation = 3.1415927
 patrol = false
 
 [node name="SwarmChaser3" parent="." unique_id=947031788 instance=ExtResource("7_0ourt")]
-position = Vector2(3536, 976)
+position = Vector2(1040, 976)
 rotation = 3.1415927
 patrol = false
 
 [node name="SwarmChaser4" parent="." unique_id=2019714920 instance=ExtResource("7_0ourt")]
-position = Vector2(3536, 1008)
+position = Vector2(1040, 1008)
 rotation = 3.1415927
 patrol = false
 
 [node name="SwarmChaser5" parent="." unique_id=1560770488 instance=ExtResource("7_0ourt")]
-position = Vector2(3600, 912)
+position = Vector2(1104, 912)
 rotation = 3.1415927
 patrol = false
 
 [node name="SwarmChaser6" parent="." unique_id=1355690806 instance=ExtResource("7_0ourt")]
-position = Vector2(3600, 1072)
+position = Vector2(1104, 1072)
 rotation = 3.1415927
 patrol = false
 
 [node name="SeerCharge" parent="." unique_id=1099978974 instance=ExtResource("13_0ourt")]
-position = Vector2(3696, 992)
+position = Vector2(1200, 992)
 
 [node name="SniperCharge" parent="." unique_id=449217049 instance=ExtResource("14_w200a")]
-position = Vector2(3728, 992)
+position = Vector2(1232, 992)
 
 [node name="AmbushShooter" parent="." unique_id=1683219311 instance=ExtResource("6_5orea")]
-position = Vector2(4048, 976)
+position = Vector2(1552, 976)
 rotation = 3.1415927
 patrol = false
 
 [node name="AmbushShooter2" parent="." unique_id=309983182 instance=ExtResource("6_5orea")]
-position = Vector2(4112, 1008)
+position = Vector2(1616, 1008)
 rotation = 3.1415927
 patrol = false
 
 [node name="AmbushShooter3" parent="." unique_id=776633069 instance=ExtResource("6_5orea")]
-position = Vector2(4240, 976)
+position = Vector2(1744, 976)
 rotation = 3.1415927
 patrol = false
 
 [node name="AmbushShooter4" parent="." unique_id=809608729 instance=ExtResource("6_5orea")]
-position = Vector2(4304, 1008)
+position = Vector2(1808, 1008)
 rotation = 3.1415927
 patrol = false
 

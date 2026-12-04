@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://4pniyr6wmldh" path="res://components/ultimate_component.gd" id="7"]
 [ext_resource type="Script" uid="uid://owa3gjqrpwf5" path="res://components/knockback_component.gd" id="knockback"]
 [ext_resource type="AudioStream" path="res://assets/audio/death_sound.wav" id="death_sound"]
+[ext_resource type="PackedScene" path="res://components/burn_component.tscn" id="burn"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_body"]
 radius = 12.0
@@ -61,3 +62,10 @@ script = ExtResource("knockback")
 
 [node name="DeathSound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("death_sound")
+
+[node name="BurnComponent" parent="." node_paths=PackedStringArray("hurtbox") instance=ExtResource("burn")]
+z_index = 1
+hurtbox = NodePath("../Hurtbox")
+
+[node name="SwitchCooldown" type="Timer" parent="."]
+one_shot = true

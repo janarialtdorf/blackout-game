@@ -1,6 +1,7 @@
 class_name Enemy
 extends CharacterBody2D
 ## Idles (or patrols) until it sees a hero or gets hurt, then walks to preferred_distance and attacks.
+## Once awake it always goes for the hero the player controls, whichever hero woke it.
 
 const PATROL_SPEED_SCALE := 0.5
 const NOTICE_MARK := preload("res://enemies/exclamation.tscn")
@@ -12,8 +13,8 @@ const NOTICE_MARK := preload("res://enemies/exclamation.tscn")
 var visual: Visual
 var target: Node2D:
 	set(value):
-		if value != null and value != target:
-			add_child(NOTICE_MARK.instantiate()) # "!" when it notices a hero
+		if value != null and target == null:
+			add_child(NOTICE_MARK.instantiate()) # "!" when it notices a hero, not when it retargets
 		target = value
 
 @onready var health: HealthComponent = $HealthComponent
@@ -50,6 +51,9 @@ func _physics_process(delta: float) -> void:
 		target = _find_visible_hero()
 		_idle()
 		return
+	var controlled := get_tree().get_first_node_in_group(&"controlled_hero") as Node2D
+	if controlled:
+		target = controlled
 	var sees := _can_see(target)
 	if sees and global_position.distance_to(target.global_position) <= stats.preferred_distance:
 		velocity = Vector2.ZERO

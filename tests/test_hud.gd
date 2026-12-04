@@ -1,5 +1,5 @@
 extends GameTest
-## The squad HUD: one card per hero with HP and ultimate bars, plus the switch cooldown bar.
+## The squad HUD: one card per hero with HP and ultimate bars, plus each hero's switch cooldown.
 
 
 func _run() -> void:
@@ -23,16 +23,21 @@ func _run() -> void:
 	fighter.ultimate.add_damage(5)
 	var ultimate_bar: ProgressBar = card.get_node("%UltimateBar")
 	check(ultimate_bar.value == fighter.ultimate.charge, "the ultimate bar follows the meter")
-	check(ultimate_bar.get_theme_stylebox(&"fill") != card.ultimate_full_style, "a part-full ultimate bar keeps its normal colour")
+	var ready_frame: AnimatedSprite2D = card.get_node("%ReadyFrame")
+	check(not ready_frame.visible and ultimate_bar.get_theme_stylebox(&"fill") != card.ultimate_full_style, "a part-full ultimate stays blue, no ready frame")
 	fighter.ultimate.add_damage(1000)
-	check(ultimate_bar.get_theme_stylebox(&"fill") == card.ultimate_full_style, "a full ultimate bar changes colour (gold)")
+	check(ready_frame.visible and ultimate_bar.get_theme_stylebox(&"fill") == card.ultimate_full_style, "a full ultimate turns gold and shows the ready frame")
 
-	var cooldown_bar: ProgressBar = hud.get_node("%SwitchCooldownBar")
 	check(team.try_switch(1), "switch to hero 2")
 	await process_frame
 	check(cards[1].get_theme_stylebox(&"panel") == cards[1].active_style and card.get_theme_stylebox(&"panel") == card.normal_style, "the highlight moves on switch")
-	check(cooldown_bar.value > 0.0 and cooldown_bar.max_value == 3.0, "the cooldown bar shows the switch cooldown")
-	check(hud.get_node("%Seconds").number == 3 and hud.get_node("%Seconds").visible, "the cooldown box shows the seconds left")
+	var digit: NumberImage = card.get_node("%CooldownDigit")
+	check(digit.number == 3 and digit.visible and card.modulate == HeroCard.LOCKED_TINT, "the card of the hero you left greys out and shows its cooldown")
+	var other_digit: NumberImage = cards[2].get_node("%CooldownDigit")
+	check(not other_digit.visible and cards[2].modulate == Color.WHITE, "a hero without a cooldown shows none")
+	fighter.switch_cooldown.stop()
+	await process_frame
+	check(not digit.visible and card.modulate == Color.WHITE, "the card is back to normal when its cooldown ends")
 
 	team.heroes[2].health.take_damage(team.heroes[2].health.max_health)
 	check(cards[2].modulate != Color.WHITE, "a dead hero's card is greyed out")

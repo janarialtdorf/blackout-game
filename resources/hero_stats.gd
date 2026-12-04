@@ -5,6 +5,8 @@ extends Resource
 @export var display_name: String = "Hero"
 ## Optional HUD picture. Leave empty to show just the name.
 @export var portrait: Texture2D
+## HUD picture once the hero is dead. Leave empty to keep the normal one.
+@export var dead_portrait: Texture2D
 @export var max_health: int = 100
 @export var move_speed: float = 200.0
 @export var weapon: WeaponStats

@@ -2,15 +2,15 @@ class_name Hero
 extends CharacterBody2D
 ## One squad member. Controlled by the player, or (when not controlled) an AI teammate
 ## that follows the leader and shoots the nearest enemy it has a clear line to. While safe zones
-## are shown (the boss's shockwave), it runs to the nearest one instead of following.
+## are shown (the boss's shockwave), it runs to the one the Squad gives it instead of following.
 
 ## A dash() reached its distance or was blocked.
 signal dash_finished
 
 ## Teammates stop walking once they are this close to their spot behind the leader.
 const FOLLOW_SLACK := 120.0
-## AI teammates take and deal this share of damage, so the hero you play matters most.
-const TEAMMATE_DAMAGE_SCALE := 0.75
+## AI teammates deal this share of damage, so the hero you play matters most.
+const TEAMMATE_DAMAGE_SCALE := 0.9
 
 @export var stats: HeroStats
 
@@ -19,12 +19,18 @@ var controlled := true:
 	set(value):
 		controlled = value
 		vision.active = value
-		var damage_scale := 1.0 if value else TEAMMATE_DAMAGE_SCALE
-		weapon.damage_scale = damage_scale
-		$Hurtbox.damage_scale = damage_scale
+		if value:
+			add_to_group(&"controlled_hero") # enemies always go for this one
+		else:
+			remove_from_group(&"controlled_hero")
+		weapon.damage_scale = 1.0 if value else TEAMMATE_DAMAGE_SCALE
+		# Teammates can't be hurt by hits, but still stop bullets (a 0 scale hurtbox works like a shield).
+		$Hurtbox.damage_scale = 1.0 if value else 0.0
 var leader: Hero
 ## Where this teammate walks to, relative to the leader (rotates with the leader).
 var follow_offset := Vector2.ZERO
+## Set by the Squad while the boss's safe zones are shown: the zone this teammate runs to (null = follow).
+var safe_zone: SafeZone
 var visual: Visual
 var _dash_velocity := Vector2.ZERO
 var _dash_time_left := 0.0
@@ -39,6 +45,8 @@ var _boost_left := 0.0
 @onready var nav: NavigationAgent2D = $NavigationAgent2D
 @onready var ultimate: UltimateComponent = $UltimateComponent
 @onready var knockback: KnockbackComponent = $KnockbackComponent
+## Runs after you switch off this hero; you can't switch back to it until it stops.
+@onready var switch_cooldown: Timer = $SwitchCooldown
 
 
 func _ready() -> void:
@@ -128,7 +136,7 @@ func _player_control() -> void:
 
 
 func _ai_control() -> void:
-	var zone := _nearest_safe_zone()
+	var zone := safe_zone
 	var spot := zone.global_position if zone else leader.global_position + follow_offset.rotated(leader.global_rotation)
 	var slack := zone.radius / 2.0 if zone else FOLLOW_SLACK # well inside, not on the edge
 	if global_position.distance_to(spot) > slack:
@@ -142,14 +150,6 @@ func _ai_control() -> void:
 		_fire()
 	elif velocity != Vector2.ZERO:
 		rotation = velocity.angle()
-
-
-func _nearest_safe_zone() -> SafeZone:
-	var nearest: SafeZone = null
-	for zone: SafeZone in get_tree().get_nodes_in_group(&"safe_zones"):
-		if zone.visible and (nearest == null or global_position.distance_to(zone.global_position) < global_position.distance_to(nearest.global_position)):
-			nearest = zone
-	return nearest
 
 
 func _fire() -> void:
