@@ -1,7 +1,7 @@
 class_name Boss
 extends Enemy
 ## An Enemy with a different attack: alternates an aimed burst with a ring of bullets.
-## The first time it drops to half HP it turns invulnerable, stands still and charges a
+## The first time it drops to half HP it blinds the heroes (shorter vision), turns invulnerable, stands still and charges a
 ## shockwave that kills every hero that isn't the occupant of a SafeZone (group "safe_zones"; one hero each), walls or not.
 ## A level keeps its exit locked while any Boss in it is alive (see level.gd).
 
@@ -24,6 +24,10 @@ signal shockwave_countdown(seconds_left: int)
 @export var ring_count: int = 12
 ## Seconds the heroes get to reach a safe zone.
 @export var shockwave_charge_time: int = 5
+## "Eyes blinded": from the start of the shockwave charge, every hero sees only this share
+## of its vision range for blind_time seconds.
+@export var blind_scale: float = 0.5
+@export var blind_time: float = 10.0
 
 var _ring_next := false
 var _has_appeared := false
@@ -73,6 +77,7 @@ func _shockwave() -> void:
 	_charging = true
 	# The Level pauses for the half-health dialogue right after this; count down once it is over.
 	await get_tree().create_timer(0.05, false).timeout
+	VisionComponent.blind(blind_time, blind_scale)
 	var zones := get_tree().get_nodes_in_group(&"safe_zones")
 	for zone: Node2D in zones:
 		zone.show()

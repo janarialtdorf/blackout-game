@@ -10,7 +10,7 @@
 [sub_resource type="Resource" id="l1"]
 script = ExtResource("2")
 speaker = ExtResource("hq")
-text = "New objective: breach and hack the servers inside this facility, then head to the southeast exit. Expect heavier resistance and way more shooters than before."
+text = "New objective: breach and hack the servers inside this facility, then head to the south-east exit. Expect heavier resistance and way more shooters than before."
 
 [sub_resource type="Resource" id="l2"]
 script = ExtResource("2")

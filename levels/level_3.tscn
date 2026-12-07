@@ -1,24 +1,30 @@
-[gd_scene format=4 uid="uid://d0uqb0pkqc3ro"]
+[gd_scene format=4]
 
-[ext_resource type="Script" uid="uid://dlaqletukfc8u" path="res://levels/level.gd" id="1_lsnkt"]
-[ext_resource type="TileSet" uid="uid://cg38w0x1tlsnv" path="res://levels/tiles/tile_set.tres" id="2_wj73x"]
-[ext_resource type="Script" uid="uid://b7not1q2toooy" path="res://levels/level_drawing.gd" id="3_0unm6"]
-[ext_resource type="Script" uid="uid://2ihq44qxg1ij" path="res://levels/level_navigation.gd" id="4_q42ux"]
-[ext_resource type="Script" uid="uid://b4sqengt4sjdm" path="res://levels/darkness.gd" id="5_wi0qq"]
+[ext_resource type="Script" path="res://levels/level.gd" id="1_lsnkt"]
+[ext_resource type="TileSet" path="res://levels/tiles/tile_set.tres" id="2_wj73x"]
+[ext_resource type="Script" path="res://levels/level_drawing.gd" id="3_0unm6"]
+[ext_resource type="Script" path="res://levels/level_navigation.gd" id="4_q42ux"]
+[ext_resource type="Script" path="res://levels/darkness.gd" id="5_wi0qq"]
 [ext_resource type="PackedScene" path="res://enemies/chaser/chaser.tscn" id="6_s3q8p"]
-[ext_resource type="PackedScene" uid="uid://bxs6krlw7tiwh" path="res://enemies/shooter/shooter.tscn" id="7_u4kh1"]
-[ext_resource type="PackedScene" uid="uid://ddn3u03knt8a4" path="res://enemies/boss/boss.tscn" id="8_svivd"]
+[ext_resource type="PackedScene" path="res://enemies/shooter/shooter.tscn" id="7_u4kh1"]
+[ext_resource type="PackedScene" path="res://enemies/boss/boss.tscn" id="8_svivd"]
 [ext_resource type="PackedScene" path="res://levels/level_exit.tscn" id="9_yafm2"]
 [ext_resource type="PackedScene" path="res://heroes/squad.tscn" id="10_46211"]
 [ext_resource type="PackedScene" path="res://levels/collectible.tscn" id="11_wj73x"]
-[ext_resource type="Resource" uid="uid://dd0358sstvecx" path="res://dialogue/boss_appear.tres" id="boss_appear"]
-[ext_resource type="Resource" uid="uid://do2gp4uhnhu0g" path="res://dialogue/boss_half_health.tres" id="boss_half"]
+[ext_resource type="Script" path="res://resources/charge_effect.gd" id="15_3i5lu"]
+[ext_resource type="PackedScene" path="res://levels/medkit.tscn" id="21_k2juo"]
+[ext_resource type="PackedScene" path="res://levels/adrenaline.tscn" id="22_epelm"]
+[ext_resource type="Resource" path="res://dialogue/boss_appear.tres" id="boss_appear"]
+[ext_resource type="Resource" path="res://dialogue/boss_half_health.tres" id="boss_half"]
 [ext_resource type="PackedScene" path="res://levels/charge_pickup_fighter.tscn" id="charge_fighter"]
 [ext_resource type="PackedScene" path="res://levels/charge_pickup_seer.tscn" id="charge_seer"]
 [ext_resource type="PackedScene" path="res://levels/charge_pickup_sniper.tscn" id="charge_sniper"]
 [ext_resource type="Resource" uid="uid://dw03hun848mm3" path="res://dialogue/level_3_intro.tres" id="intro"]
 [ext_resource type="PackedScene" path="res://enemies/juggernaut/juggernaut.tscn" id="juggernaut"]
 [ext_resource type="PackedScene" path="res://levels/safe_zone.tscn" id="safe_zone"]
+
+[sub_resource type="Resource" id="Resource_lpckt"]
+script = ExtResource("15_3i5lu")
 
 [node name="Level3" type="Node2D" unique_id=532692268]
 script = ExtResource("1_lsnkt")
@@ -119,6 +125,7 @@ position = Vector2(816, 1424)
 position = Vector2(1376, 64)
 label = "Bonus intel"
 required = false
+reward = SubResource("Resource_lpckt")
 
 [node name="Juggernaut" parent="." unique_id=426940533 instance=ExtResource("juggernaut")]
 position = Vector2(1872, 368)
@@ -139,9 +146,40 @@ position = Vector2(1392, 304)
 
 [node name="SafeZoneWest" parent="." unique_id=860395367 instance=ExtResource("safe_zone")]
 position = Vector2(1552, 464)
+color = Color(1, 1, 1, 1)
 
 [node name="SafeZoneNorthEast" parent="." unique_id=1819346844 instance=ExtResource("safe_zone")]
 position = Vector2(2064, 176)
+color = Color(1, 1, 1, 1)
 
 [node name="SafeZoneSouthEast" parent="." unique_id=686941827 instance=ExtResource("safe_zone")]
 position = Vector2(2064, 784)
+color = Color(1, 1, 1, 1)
+
+[node name="PatrolChaser" parent="." unique_id=390471915 instance=ExtResource("6_s3q8p")]
+position = Vector2(592, 336)
+
+[node name="PatrolChaser2" parent="." unique_id=1864897810 instance=ExtResource("6_s3q8p")]
+position = Vector2(720, 816)
+
+[node name="Chaser14" parent="." unique_id=1251126829 instance=ExtResource("6_s3q8p")]
+position = Vector2(1008, 1296)
+
+[node name="Shooter10" parent="." unique_id=1021352554 instance=ExtResource("7_u4kh1")]
+position = Vector2(432, 816)
+
+[node name="Chaser15" parent="." unique_id=323035236 instance=ExtResource("6_s3q8p")]
+position = Vector2(1104, 848)
+
+[node name="Juggernaut3" parent="." unique_id=48745544 instance=ExtResource("juggernaut")]
+position = Vector2(1616, 656)
+rotation = 3.1415927
+
+[node name="Medkit" parent="." unique_id=1315782393 instance=ExtResource("21_k2juo")]
+position = Vector2(1296, 272)
+
+[node name="Medkit2" parent="." unique_id=348833608 instance=ExtResource("21_k2juo")]
+position = Vector2(1168, 144)
+
+[node name="Adrenaline" parent="." unique_id=1930747023 instance=ExtResource("22_epelm")]
+position = Vector2(1296, 400)

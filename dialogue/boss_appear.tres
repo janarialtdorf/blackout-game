@@ -16,17 +16,17 @@ right = true
 [sub_resource type="Resource" id="l2"]
 script = ExtResource("2")
 speaker = ExtResource("seer")
-text = "Heads up, something's pushing into our comms and HUD! We've got interference around the room, stay sharp!"
+text = "Heads up something's pushing into our comms and HUD! We've got interference around the room, stay sharp!"
 
 [sub_resource type="Resource" id="l3"]
 script = ExtResource("2")
 speaker = ExtResource("fighter")
-text = "Let 'em try! A jammed screen doesn't stop my shotgun or my fist. Point me at the target!"
+text = "Let 'em try! A jammed screen doesn't stop my shotgun or my fist—point me at the target!"
 
 [sub_resource type="Resource" id="l4"]
 script = ExtResource("2")
 speaker = ExtResource("sniper")
-text = "Keep your cool. If they mess with our sensors, we rely on spacing, sightlines and clean shots."
+text = "Keep your cool. If they mess with our sensors, we rely on spacing, sightlines, and clean shots."
 
 [resource]
 script = ExtResource("1")

@@ -10,17 +10,17 @@
 [sub_resource type="Resource" id="l1"]
 script = ExtResource("2")
 speaker = ExtResource("hq")
-text = "Squad, you're in. Locate the intel in this sector and make for the east exit. Keep sharp: visibility is tight in the dark, and hostiles are patrolling."
+text = "Squad, you're in. Locate the intel in this sector and make for the east exit. Keep sharp, visibility is tight in the dark, and hostiles are patrolling."
 
 [sub_resource type="Resource" id="l2"]
 script = ExtResource("2")
 speaker = ExtResource("fighter")
-text = "Copy, HQ. If it gets cramped around those pillars, I'll lead the push and clear the lane."
+text = "Copy HQ. If it gets cramped around those pillars, I'll lead the push and clear the lane."
 
 [sub_resource type="Resource" id="l3"]
 script = ExtResource("2")
 speaker = ExtResource("sniper")
-text = "Watch the long corridor ahead. I've got the sightline if anything steps into view. Just don't crowd my shot."
+text = "Watch the long corridor ahead. I've got the sightline if anything steps into view, just don't crowd my shot."
 right = true
 
 [sub_resource type="Resource" id="l4"]
@@ -29,11 +29,6 @@ speaker = ExtResource("seer")
 text = "I'm reading movement near the walls. Chasers and a few shooters up ahead. Let me lead if you need a read on what's waiting."
 right = true
 
-[sub_resource type="Resource" id="l5"]
-script = ExtResource("2")
-speaker = ExtResource("hq")
-text = "Switch with 1, 2 and 3: use the right eyes for the job."
-
 [resource]
 script = ExtResource("1")
-lines = Array[ExtResource("2")]([SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4"), SubResource("l5")])
+lines = Array[ExtResource("2")]([SubResource("l1"), SubResource("l2"), SubResource("l3"), SubResource("l4")])

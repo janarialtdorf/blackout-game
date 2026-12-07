@@ -1,6 +1,6 @@
 extends GameTest
 ## Mission objectives (Collectible): pick up on touch, hold-to-hack, bonus items, objective
-## text, locked exits, and each real level's mission.
+## text, locked exits, "eliminate all hostiles", and each real level's mission + side mission.
 
 const COLLECTIBLE := preload("res://levels/collectible.tscn")
 
@@ -54,19 +54,31 @@ func _run() -> void:
 	await wait(3)
 	check(_goal() == "Reach the exit\nBonus intel (1/1)", "the bonus counts when picked up")
 
-	# --- Each real level has its own mission
+	# --- "Eliminate all hostiles": the exit waits for every enemy
+	level = load(TEST_ROOM).instantiate()
+	level.clear_all_enemies = true
+	get_tree().change_scene_to_node(level)
+	await process_frame
+	await process_frame
+	exit = current_scene.find_children("*", "LevelExit")[0]
+	var enemies := current_scene.find_children("*", "Enemy") # the target dummy is not an Enemy
+	check(exit.locked and _goal() == "Eliminate all hostiles (%d left)" % enemies.size(), "clear_all_enemies locks the exit and counts the enemies left")
+	for enemy: Enemy in enemies.slice(1):
+		enemy.health.take_damage(enemy.health.max_health)
+	check(exit.locked and _goal() == "Eliminate all hostiles (1 left)", "the count goes down as enemies die")
+	enemies[0].health.take_damage(enemies[0].health.max_health)
+	check(not exit.locked and _goal() == "Reach the exit", "the last kill unlocks the exit")
+
+	# --- Each real level has its own mission and a side mission
 	var chain := level_chain()
-	var missions := [["Collect intel", 0.0, true], ["Hack server", 1.0, true], ["Bonus intel", 0.0, false]]
-	for i in chain.size():
-		var real: Level = load(chain[i]).instantiate()
-		var items: Array[Node] = real.find_children("*", "Collectible")
+	var missions := ["Collect intel (0/3)", "Hack server (0/2)", "Defeat the boss"]
+	check(chain.size() == missions.size(), "there are %d levels" % missions.size())
+	for i in mini(chain.size(), missions.size()):
+		await load_scene(chain[i])
 		var name := chain[i].get_file()
-		if i < missions.size():
-			var mission: Array = missions[i]
-			check(not items.is_empty() and items.all(func(item: Collectible) -> bool:
-				return item.label.begins_with(mission[0]) and (item.hold_time > 0.0) == (mission[1] > 0.0) and item.required == mission[2]),
-				name + ": its mission is '" + mission[0] + "'")
-		real.free()
+		check(_goal().begins_with(missions[i]), name + ": its mission is '" + missions[i] + "'")
+		var side := get_nodes_in_group(&"objectives").filter(func(item: Node) -> bool: return not item.required)
+		check(not side.is_empty() and side.all(func(item: Node) -> bool: return item.reward != null), name + ": has a side mission with a reward")
 	await load_scene(chain[0])
 	check(current_scene.find_children("*", "LevelExit")[0].locked, "level 1's exit starts locked")
 	complete_objectives()

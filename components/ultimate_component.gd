@@ -29,6 +29,11 @@ func fill() -> void:
 	_add(100.0)
 
 
+## Adds `percent` to the meter (e.g. a side-mission reward).
+func add_charge(percent: float) -> void:
+	_add(percent)
+
+
 func consume() -> void:
 	charge = 0.0
 	charge_changed.emit(charge)

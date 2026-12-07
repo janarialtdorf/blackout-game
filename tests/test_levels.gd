@@ -5,7 +5,7 @@ extends GameTest
 func _run() -> void:
 	var chain := level_chain()
 	check(chain[0] == "res://levels/level_1.tscn", "the game starts at level 1")
-	check(chain.size() >= 3, "levels 1 -> 2 -> 3 are chained")
+	check(chain.size() == 3, "levels 1 -> 2 -> 3 are chained, and 3 is the last")
 	for path in chain:
 		var level: Level = await load_scene(path)
 		var name := path.get_file()

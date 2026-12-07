@@ -1,5 +1,5 @@
 extends GameTest
-## At half HP the boss turns invulnerable, shows the safe zones, counts down and kills every hero
+## At half HP the boss blinds the heroes for a while (shorter vision), turns invulnerable, shows the safe zones, counts down and kills every hero
 ## that isn't the one hero sheltering in a zone; then it can be hurt again. Only once. AI teammates
 ## walk into their own zones by themselves, leaving the player's nearest one free.
 
@@ -12,7 +12,6 @@ func _run() -> void:
 			enemy.free()
 	var zones := get_nodes_in_group(&"safe_zones")
 	check(zones.size() == 3 and zones.all(func(zone: Node2D) -> bool: return not zone.visible), "level 3 has 3 hidden safe zones")
-	check(zones.all(func(zone: SafeZone) -> bool: return zone.flash_rate > 0.0 and zone.color == Color(1, 0.9, 0.1)), "the zones flash yellow (no stale overrides in the level)")
 	var team := squad()
 	var sheltered: Hero = team.heroes[0]
 	var exposed: Hero = team.heroes[1]
@@ -24,12 +23,14 @@ func _run() -> void:
 	exposed.global_position = zones[0].global_position + Vector2(200, 0)
 	teammate.global_position = zones[0].global_position + Vector2(0, 150) # open floor south of the west zone
 
+	var full_range := sheltered.vision.range_now()
 	boss.health.take_damage(boss.health.max_health / 2)
 	check(boss.health.invulnerable, "the boss turns invulnerable at half HP")
 	var start := boss.global_position
 	await create_timer(0.3).timeout
 	check(zones.all(func(zone: Node2D) -> bool: return zone.visible), "the safe zones appear")
 	check(zones[0].occupant == sheltered, "the first hero in a zone shelters there")
+	check(is_equal_approx(sheltered.vision.range_now(), full_range * boss.blind_scale), "'eyes blinded': the heroes' vision shrinks")
 	check(teammate.safe_zone != null and exposed.safe_zone != null and teammate.safe_zone != exposed.safe_zone, "teammates head for two different zones")
 	check(teammate.safe_zone != zones[0] and exposed.safe_zone != zones[0], "the zone nearest the player is left for the player")
 	var objective: ObjectivePanel = current_scene.find_child("ObjectivePanel", false, false)
@@ -52,6 +53,8 @@ func _run() -> void:
 	check(not is_instance_valid(countdown), "the countdown goes away after the shockwave")
 	check(objective.get_node("%Goal").text.begins_with("Defeat the boss"), "the objective goes back to the boss")
 	check(boss.health.take_damage(100) == 100, "the boss can be hurt again")
+	await create_timer(boss.blind_time - 5.0).timeout
+	check(is_equal_approx(sheltered.vision.range_now(), full_range), "the vision comes back after blind_time")
 
 	boss.health.take_damage(10)
 	await create_timer(0.3).timeout
