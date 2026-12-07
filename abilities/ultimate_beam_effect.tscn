@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://38wynv2tx1vi" path="res://assets/sniperUlt/frame0007.png" id="frame7"]
 [ext_resource type="PackedScene" path="res://abilities/screen_flash.tscn" id="screen_flash"]
 [ext_resource type="PackedScene" path="res://abilities/screen_shake.tscn" id="screen_shake"]
+[ext_resource type="AudioStream" path="res://assets/audio/sniperUlt.mp3" id="sound"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_beam"]
 animations = [{
@@ -58,4 +59,11 @@ color = Color(0.5, 0.8, 1, 0.3)
 [node name="ScreenShake" parent="." unique_id=776607577 instance=ExtResource("screen_shake")]
 strength = 9.0
 
-[connection signal="animation_finished" from="Sprite" to="." method="queue_free"]
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("sound")
+volume_db = 12.0
+autoplay = true
+
+[connection signal="animation_finished" from="Sprite" to="Sprite" method="queue_free"]
+[connection signal="animation_finished" from="Sprite" to="ScreenShake" method="queue_free"]
+[connection signal="finished" from="Sound" to="." method="queue_free"]

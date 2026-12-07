@@ -84,6 +84,7 @@ func _shockwave() -> void:
 	for hero: Hero in get_tree().get_nodes_in_group(&"heroes"):
 		if not zones.any(func(zone: SafeZone) -> bool: return zone.occupant == hero):
 			hero.health.take_damage(hero.health.current)
+	$ShockwaveSound.play()
 	_add_for(_flash(BLAST_COLOR, 0.8), 0.8)
 	var shake := SCREEN_SHAKE.instantiate()
 	shake.strength = BLAST_SHAKE_STRENGTH

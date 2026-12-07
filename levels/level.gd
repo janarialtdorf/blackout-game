@@ -98,6 +98,7 @@ func _on_shockwave_countdown(seconds_left: int) -> void:
 			_countdown = COUNTDOWN.instantiate()
 			add_child(_countdown)
 		_countdown.get_node(^"%Number").show_number(seconds_left)
+		_countdown.get_node(^"Tick" if seconds_left > 1 else ^"LastTick").play()
 		_objective.show_objective("Get to a safe zone!")
 	else:
 		_countdown.queue_free()

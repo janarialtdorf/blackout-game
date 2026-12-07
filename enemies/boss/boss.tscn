@@ -1,8 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://ddn3u03knt8a4"]
 
 [ext_resource type="PackedScene" path="res://enemies/enemy.tscn" id="1"]
-[ext_resource type="Script" path="res://enemies/boss/boss.gd" id="2"]
-[ext_resource type="Resource" path="res://enemies/boss/boss_stats.tres" id="3"]
+[ext_resource type="Script" uid="uid://btprelbfhhrnp" path="res://enemies/boss/boss.gd" id="2"]
+[ext_resource type="Resource" uid="uid://b68p4a8ld4pk0" path="res://enemies/boss/boss_stats.tres" id="3"]
+[ext_resource type="AudioStream" uid="uid://bi3qnax5nwv11" path="res://assets/audio/bossShockwave.mp3" id="4"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_body"]
 radius = 28.0
@@ -10,15 +11,23 @@ radius = 28.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_hurt"]
 radius = 30.0
 
-[node name="Boss" instance=ExtResource("1")]
+[node name="Boss" unique_id=24755523 instance=ExtResource("1")]
 script = ExtResource("2")
+burst_count = 3
+burst_interval = 0.15
+ring_count = 12
+shockwave_charge_time = 5
 stats = ExtResource("3")
 
-[node name="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" parent="." index="1"]
 shape = SubResource("CircleShape2D_body")
 
-[node name="CollisionShape2D" parent="Hurtbox"]
+[node name="CollisionShape2D" parent="Hurtbox" index="0"]
 shape = SubResource("CircleShape2D_hurt")
 
-[node name="WeaponComponent" parent="."]
+[node name="WeaponComponent" parent="." index="4"]
 position = Vector2(36, 0)
+
+[node name="ShockwaveSound" type="AudioStreamPlayer" parent="." index="7" unique_id=1403340594]
+stream = ExtResource("4")
+volume_db = 16.0

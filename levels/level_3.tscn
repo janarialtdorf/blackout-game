@@ -7,16 +7,16 @@
 [ext_resource type="Script" uid="uid://b4sqengt4sjdm" path="res://levels/darkness.gd" id="5_wi0qq"]
 [ext_resource type="PackedScene" path="res://enemies/chaser/chaser.tscn" id="6_s3q8p"]
 [ext_resource type="PackedScene" uid="uid://bxs6krlw7tiwh" path="res://enemies/shooter/shooter.tscn" id="7_u4kh1"]
-[ext_resource type="PackedScene" path="res://enemies/boss/boss.tscn" id="8_svivd"]
+[ext_resource type="PackedScene" uid="uid://ddn3u03knt8a4" path="res://enemies/boss/boss.tscn" id="8_svivd"]
 [ext_resource type="PackedScene" path="res://levels/level_exit.tscn" id="9_yafm2"]
 [ext_resource type="PackedScene" path="res://heroes/squad.tscn" id="10_46211"]
 [ext_resource type="PackedScene" path="res://levels/collectible.tscn" id="11_wj73x"]
-[ext_resource type="Resource" path="res://dialogue/boss_appear.tres" id="boss_appear"]
-[ext_resource type="Resource" path="res://dialogue/boss_half_health.tres" id="boss_half"]
+[ext_resource type="Resource" uid="uid://dd0358sstvecx" path="res://dialogue/boss_appear.tres" id="boss_appear"]
+[ext_resource type="Resource" uid="uid://do2gp4uhnhu0g" path="res://dialogue/boss_half_health.tres" id="boss_half"]
 [ext_resource type="PackedScene" path="res://levels/charge_pickup_fighter.tscn" id="charge_fighter"]
 [ext_resource type="PackedScene" path="res://levels/charge_pickup_seer.tscn" id="charge_seer"]
 [ext_resource type="PackedScene" path="res://levels/charge_pickup_sniper.tscn" id="charge_sniper"]
-[ext_resource type="Resource" path="res://dialogue/level_3_intro.tres" id="intro"]
+[ext_resource type="Resource" uid="uid://dw03hun848mm3" path="res://dialogue/level_3_intro.tres" id="intro"]
 [ext_resource type="PackedScene" path="res://enemies/juggernaut/juggernaut.tscn" id="juggernaut"]
 [ext_resource type="PackedScene" path="res://levels/safe_zone.tscn" id="safe_zone"]
 
@@ -54,10 +54,6 @@ position = Vector2(2128, 272)
 
 [node name="Boss" parent="." unique_id=107411904 instance=ExtResource("8_svivd")]
 position = Vector2(1872, 464)
-burst_count = 3
-burst_interval = 0.15
-ring_count = 12
-shockwave_charge_time = 5
 
 [node name="Shooter3" parent="." unique_id=74781725 instance=ExtResource("7_u4kh1")]
 position = Vector2(656, 496)

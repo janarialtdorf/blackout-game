@@ -12,7 +12,7 @@ extends Node2D
 ## Flashes per second, in step with the boss's red screen pulses.
 @export var flash_rate := 2.0
 
-## The one hero this zone shelters: the first to step in. It flashes in that hero's colour.
+## The one hero this zone shelters: the first to step in.
 var occupant: Hero
 
 
@@ -42,12 +42,6 @@ func _update_occupant() -> void:
 
 
 func _draw() -> void:
-	var tint := color
-	if occupant:
-		# shortcut: reads the colour off the hero's BodyDrawing; a reskin without one keeps yellow.
-		var body := occupant.visual.get_node_or_null(^"Body") as BodyDrawing
-		if body:
-			tint = body.color
 	var flash := 0.5 + 0.5 * sin(Time.get_ticks_msec() / 1000.0 * TAU * flash_rate)
-	draw_circle(Vector2.ZERO, radius, Color(tint, 0.15 + 0.25 * flash))
-	draw_arc(Vector2.ZERO, radius, 0.0, TAU, 64, Color(tint, 0.5 + 0.5 * flash), 3.0)
+	draw_circle(Vector2.ZERO, radius, Color(color, 0.15 + 0.25 * flash))
+	draw_arc(Vector2.ZERO, radius, 0.0, TAU, 64, Color(color, 0.5 + 0.5 * flash), 3.0)
