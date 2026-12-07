@@ -19,7 +19,7 @@
 [ext_resource type="PackedScene" path="res://levels/charge_pickup_fighter.tscn" id="charge_fighter"]
 [ext_resource type="PackedScene" path="res://levels/charge_pickup_seer.tscn" id="charge_seer"]
 [ext_resource type="PackedScene" path="res://levels/charge_pickup_sniper.tscn" id="charge_sniper"]
-[ext_resource type="Resource" path="res://dialogue/level_3_intro.tres" id="intro"]
+[ext_resource type="Resource" uid="uid://dw03hun848mm3" path="res://dialogue/level_3_intro.tres" id="intro"]
 [ext_resource type="PackedScene" path="res://enemies/juggernaut/juggernaut.tscn" id="juggernaut"]
 [ext_resource type="PackedScene" path="res://levels/safe_zone.tscn" id="safe_zone"]
 
@@ -60,10 +60,6 @@ position = Vector2(2128, 272)
 
 [node name="Boss" parent="." unique_id=107411904 instance=ExtResource("8_svivd")]
 position = Vector2(1872, 464)
-burst_count = 3
-burst_interval = 0.15
-ring_count = 12
-shockwave_charge_time = 5
 
 [node name="Shooter3" parent="." unique_id=74781725 instance=ExtResource("7_u4kh1")]
 position = Vector2(656, 496)
