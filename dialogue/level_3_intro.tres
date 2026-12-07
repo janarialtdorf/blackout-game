@@ -15,7 +15,7 @@ text = "Final push. Track down the syndicate leadership in the east arena and ne
 [sub_resource type="Resource" id="l2"]
 script = ExtResource("2")
 speaker = ExtResource("fighter")
-text = "Heavy armor, heavy firepower, got it. I'll use the pillars for cover and hit hard when the opening's right."
+text = "Heavy armor, heavy firepower got it. I'll use the pillars for cover and hit hard when the opening's right."
 
 [sub_resource type="Resource" id="l3"]
 script = ExtResource("2")

@@ -71,8 +71,7 @@ func _run() -> void:
 
 	# --- Each real level has its own mission and a side mission
 	var chain := level_chain()
-	var missions := ["Collect intel (0/3)", "Hack server (0/2)", "Collect intel (0/4)", "Eliminate all hostiles",
-		"Destroy weapon caches (0/3)", "Hold the uplink (0/1)", "Defeat the boss"]
+	var missions := ["Collect intel (0/3)", "Hack server (0/2)", "Defeat the boss"]
 	check(chain.size() == missions.size(), "there are %d levels" % missions.size())
 	for i in mini(chain.size(), missions.size()):
 		await load_scene(chain[i])

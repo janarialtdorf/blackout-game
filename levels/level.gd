@@ -39,6 +39,7 @@ var _objective: ObjectivePanel
 var _countdown: CanvasLayer
 var _talking := false
 var _boss_half_played := false
+var _interference: Interference
 
 
 func _ready() -> void:
@@ -52,6 +53,7 @@ func _ready() -> void:
 		boss.health.died.connect(_on_boss_died)
 		boss.appeared.connect(_show_boss_bar.bind(boss))
 		boss.appeared.connect(_play_dialogue.bind(boss_appear))
+		boss.appeared.connect(_start_interference)
 		boss.health.health_changed.connect(_on_boss_health_changed)
 		boss.shockwave_countdown.connect(_on_shockwave_countdown)
 	if clear_all_enemies:
@@ -95,6 +97,15 @@ func _show_boss_bar(boss: Boss) -> void:
 	bar.show_boss(boss)
 
 
+# "System override": the HUD and objective glitch while a boss is alive.
+func _start_interference() -> void:
+	if _interference:
+		return
+	_interference = Interference.new()
+	_interference.layers = [$Squad/HUD, _objective]
+	add_child(_interference)
+
+
 func _on_boss_health_changed(current: int, maximum: int) -> void:
 	if not _boss_half_played and current > 0 and current * 2 <= maximum:
 		_boss_half_played = true
@@ -116,6 +127,9 @@ func _on_shockwave_countdown(seconds_left: int) -> void:
 
 func _on_boss_died() -> void:
 	_bosses_alive -= 1
+	if _bosses_alive == 0 and _interference:
+		_interference.queue_free()
+		_interference = null
 	_update_objective()
 
 
